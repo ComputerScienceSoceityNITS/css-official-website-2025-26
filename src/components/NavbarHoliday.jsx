@@ -12,10 +12,15 @@ const menuItems = [
   { path: '/wings', label: 'Wings' },
   { path: '/gallery', label: 'Gallery' },
   { path: '/materials', label: 'Materials' },
-  { path: '/app-download', label: 'App' }
+  { path: '/app-download', label: 'App' },
 ]
 
 const LOGO = 'https://res.cloudinary.com/dp4sknsba/image/upload/v1760078712/Untitled_design_xzhopc.svg'
+
+const getTargetNewYear = () => {
+  const now = new Date()
+  return now.getMonth() >= 10 ? now.getFullYear() + 1 : now.getFullYear()
+}
 
 const LogoMark = ({ className = 'h-11 w-11' }) => (
   <span className={`flex shrink-0 items-center justify-center overflow-hidden bg-black ${className}`}>
@@ -23,29 +28,36 @@ const LogoMark = ({ className = 'h-11 w-11' }) => (
   </span>
 )
 
-// Elegant, refined warm Diwali palette for festive rice lights
+// Festive Christmas & New Year palette for hanging micro fairy lights
 const festiveLights = [
-  { color: '#f59e0b', glow: 'rgba(245, 158, 11, 0.75)', wire: 10 },
-  { color: '#fbbf24', glow: 'rgba(251, 191, 36, 0.75)', wire: 16 },
-  { color: '#ea580c', glow: 'rgba(234, 88, 12, 0.75)', wire: 12 },
-  { color: '#f59e0b', glow: 'rgba(245, 158, 11, 0.75)', wire: 18 },
-  { color: '#d97706', glow: 'rgba(217, 119, 6, 0.75)', wire: 14 },
-  { color: '#fbbf24', glow: 'rgba(251, 191, 36, 0.75)', wire: 12 },
-  { color: '#ea580c', glow: 'rgba(234, 88, 12, 0.75)', wire: 17 },
-  { color: '#f59e0b', glow: 'rgba(245, 158, 11, 0.75)', wire: 13 },
-  { color: '#fbbf24', glow: 'rgba(251, 191, 36, 0.75)', wire: 19 },
-  { color: '#d97706', glow: 'rgba(217, 119, 6, 0.75)', wire: 11 },
-  { color: '#f59e0b', glow: 'rgba(245, 158, 11, 0.75)', wire: 15 },
-  { color: '#ea580c', glow: 'rgba(234, 88, 12, 0.75)', wire: 13 },
-  { color: '#fbbf24', glow: 'rgba(251, 191, 36, 0.75)', wire: 18 },
-  { color: '#f59e0b', glow: 'rgba(245, 158, 11, 0.75)', wire: 12 },
+  { color: '#dc2626', glow: 'rgba(220, 38, 38, 0.72)', wire: 10 },
+  { color: '#16a34a', glow: 'rgba(22, 163, 74, 0.72)', wire: 16 },
+  { color: '#f59e0b', glow: 'rgba(245, 158, 11, 0.78)', wire: 12 },
+  { color: '#38bdf8', glow: 'rgba(56, 189, 248, 0.72)', wire: 18 },
+  { color: '#dc2626', glow: 'rgba(220, 38, 38, 0.72)', wire: 14 },
+  { color: '#f59e0b', glow: 'rgba(245, 158, 11, 0.78)', wire: 12 },
+  { color: '#16a34a', glow: 'rgba(22, 163, 74, 0.72)', wire: 17 },
+  { color: '#38bdf8', glow: 'rgba(56, 189, 248, 0.72)', wire: 13 },
+  { color: '#dc2626', glow: 'rgba(220, 38, 38, 0.72)', wire: 19 },
+  { color: '#16a34a', glow: 'rgba(22, 163, 74, 0.72)', wire: 11 },
+  { color: '#f59e0b', glow: 'rgba(245, 158, 11, 0.78)', wire: 15 },
+  { color: '#38bdf8', glow: 'rgba(56, 189, 248, 0.72)', wire: 13 },
+  { color: '#dc2626', glow: 'rgba(220, 38, 38, 0.72)', wire: 18 },
+  { color: '#16a34a', glow: 'rgba(22, 163, 74, 0.72)', wire: 12 },
 ]
+
+export const summonSanta = () => {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('css:summon-santa'))
+  }
+}
 
 export const NavbarDemo = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
   const { user, profile } = useAuth()
+  const newYear = getTargetNewYear()
 
   const isHome = location.pathname === '/'
   const solid = scrolled || isOpen || !isHome
@@ -68,46 +80,50 @@ export const NavbarDemo = () => {
     }
   }, [isOpen])
 
+  const handleSummonClick = (e) => {
+    e.preventDefault()
+    e.stopPropagation()
+    setIsOpen(false)
+    summonSanta()
+  }
+
   return (
     <>
       <motion.nav
         className={`fixed top-0 left-0 z-[200] w-full font-sans transition-[background-color,border-color,backdrop-filter] duration-500 ${
           solid
-            ? 'border-b border-arch-line bg-arch-bg/95 backdrop-blur-xl shadow-[0_4px_24px_rgba(245,158,11,0.04)]'
+            ? 'border-b border-arch-line bg-arch-bg/95 backdrop-blur-xl shadow-[0_4px_24px_rgba(220,38,38,0.04)]'
             : 'border-b border-arch-line/40 bg-arch-bg/60 backdrop-blur-md'
         }`}
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={archTween}
       >
-        {/* Subtle festoon garland (Hanging Micro Diwali Lights across navbar bottom border) */}
+        {/* Subtle Christmas & New Year Micro Fairy Lights across navbar bottom border */}
         <div className="absolute inset-x-0 bottom-0 h-0 pointer-events-none overflow-visible z-30">
           <div className="relative w-full max-w-[1600px] mx-auto px-6 md:px-10 flex justify-between">
             {festiveLights.map((bulb, idx) => (
               <div
                 key={idx}
-                className="relative flex flex-col items-center"
-                style={{
-                  display: idx % 2 === 1 && typeof window !== 'undefined' && window.innerWidth < 768 ? 'none' : 'flex'
-                }}
+                className={`relative flex-col items-center ${
+                  idx % 2 === 1 ? 'hidden md:flex' : 'flex'
+                }`}
               >
-                {/* Micro Wire */}
                 <div
-                  className="w-px bg-amber-800/40"
+                  className="w-px bg-emerald-900/30"
                   style={{ height: `${bulb.wire}px` }}
                 />
-                {/* Glow Bulb */}
                 <motion.div
                   animate={{
-                    opacity: [0.75, 1, 0.65, 0.95],
-                    scale: [0.9, 1.1, 0.85, 1],
+                    opacity: [0.7, 1, 0.55, 0.95],
+                    scale: [0.9, 1.12, 0.85, 1],
                   }}
                   transition={{
-                    duration: 2.2 + (idx % 4) * 0.4,
+                    duration: 2.0 + (idx % 4) * 0.45,
                     repeat: Infinity,
                     repeatType: 'mirror',
                     ease: 'easeInOut',
-                    delay: idx * 0.14,
+                    delay: idx * 0.16,
                   }}
                   className="relative -mt-0.5 rounded-full"
                   style={{
@@ -123,29 +139,39 @@ export const NavbarDemo = () => {
         </div>
 
         <div className="mx-auto flex h-[76px] w-full max-w-[1600px] items-center justify-between gap-6 px-6 md:px-10">
-          {/* Identity */}
-          <Link
-            to="/"
-            aria-label="Computer Science Society — home"
-            className="flex items-center gap-3.5 transition-opacity duration-300 hover:opacity-80"
-          >
-            <LogoMark className="h-11 w-11" />
-            <div className="hidden leading-[1.15] sm:block">
-              <div className="flex items-center gap-2">
-                <span className="block text-[15px] font-semibold tracking-[-0.02em] text-arch-ink">
-                  Computer Science Society
-                </span>
-                {/* Minimal Diwali Pill */}
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[9px] font-mono tracking-widest uppercase border border-amber-600/40 bg-amber-500/10 text-amber-900 rounded-none">
-                  <span className="w-1 h-1 rounded-full bg-amber-500 animate-pulse" />
-                  Diwali
+          {/* Identity + Clickable Holiday Badge */}
+          <div className="flex items-center gap-3.5">
+            <Link
+              to="/"
+              aria-label="Computer Science Society — home"
+              className="flex items-center gap-3.5 transition-opacity duration-300 hover:opacity-80"
+            >
+              <LogoMark className="h-11 w-11" />
+              <div className="hidden leading-[1.15] sm:block">
+                <div className="flex items-center gap-2">
+                  <span className="block text-[15px] font-semibold tracking-[-0.02em] text-arch-ink">
+                    Computer Science Society
+                  </span>
+                </div>
+                <span className="mt-0.5 block text-[11px] font-mono uppercase tracking-[0.16em] text-arch-muted">
+                  NIT Silchar
                 </span>
               </div>
-              <span className="mt-0.5 block text-[11px] font-mono uppercase tracking-[0.16em] text-arch-muted">
-                NIT Silchar
-              </span>
-            </div>
-          </Link>
+            </Link>
+
+            <motion.button
+              type="button"
+              onClick={handleSummonClick}
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              title="Summon Santa & Gift Surprise"
+              aria-label="Summon Santa & Gift Surprise"
+              className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 text-[9px] font-mono tracking-widest uppercase border border-red-600/35 bg-red-500/10 text-red-800 hover:bg-red-500/15 hover:border-red-600/60 transition-colors cursor-pointer"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
+              <span>XMAS · {newYear}</span>
+            </motion.button>
+          </div>
 
           {/* Desktop Menu */}
           <div className="hidden items-center gap-1 md:flex">
@@ -293,7 +319,13 @@ export const NavbarDemo = () => {
                 )}
                 <div className="mt-6 flex items-center justify-between text-[11px] font-mono text-arch-faint">
                   <span>NIT SILCHAR</span>
-                  <span className="text-amber-800">🪔 SHUBH DEEPAVALI</span>
+                  <button
+                    type="button"
+                    onClick={handleSummonClick}
+                    className="text-red-700 hover:text-red-900 underline-offset-4 hover:underline"
+                  >
+                    🎄 MERRY XMAS &amp; {newYear}
+                  </button>
                 </div>
               </div>
             </nav>
@@ -303,4 +335,5 @@ export const NavbarDemo = () => {
     </>
   )
 }
+
 export default NavbarDemo
